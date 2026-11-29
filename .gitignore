@@ -6,3 +6,8 @@ __pycache__/
 .env
 *.log
 .DS_Store
+# Keep project documents out of GitHub
+*.pdf
+*.docx
+*.pptx
+~$*.docx
