@@ -1,6 +1,6 @@
 import pandas as pd 
 #load and display dataset
-df=pd.read_csv("hotel_bookings.csv")
+df=pd.read_csv("data/hotel_bookings.csv")
 print("dataset Shape:", df.shape)
 print("\nFirst 5 Records:")
 print(df.head())
@@ -142,7 +142,7 @@ print(df_cleaned.dtypes)
 
 # Save cleaned dataset for Streamlit dashboard
 df_cleaned.to_csv(
-    "hotel_bookings_cleaned.csv",
+    "data/hotel_bookings_cleaned.csv",
     index=False
 )
 
@@ -683,13 +683,13 @@ print("\n========== COMBINED CHI-SQUARE RESULTS ==========")
 print(results_df.round(4).to_string(index=False))
 
 # Save results
+# Save Chi-Square results
 results_df.to_csv(
-    "chi_square_results.csv",
+    "data/chi_square_results.csv",
     index=False
 )
 
-print("\nResults saved to chi_square_results.csv")
-
+print("\nResults saved to data/chi_square_results.csv")
 print("\n========== CHI-SQUARE ANALYSIS COMPLETED ==========")
 
 
@@ -835,7 +835,7 @@ print(confusion_matrix(y_test, y_pred))
 
 import joblib
 
-joblib.dump(model, "hotel_cancellation_model.pkl")
+joblib.dump(model, "data/hotel_cancellation_model.pkl")
 
 print("\nModel saved as hotel_cancellation_model.pkl")
 
@@ -859,11 +859,9 @@ metrics_df = pd.DataFrame({
 })
 
 metrics_df.to_csv(
-    "model_evaluation_results.csv",
-    index=False
-)
-
+    "data/model_evaluation_results.csv",
 print("\nModel evaluation saved to model_evaluation_results.csv")
+)
 
 print("\n========== LOGISTIC REGRESSION COMPLETED ==========")
 
@@ -902,17 +900,17 @@ st.markdown(
 
 @st.cache_data
 def load_data():
-    return pd.read_csv("hotel_bookings_cleaned.csv")
+    return pd.read_csv("data/hotel_bookings_cleaned.csv")
 
 @st.cache_resource
 def load_model():
-    return joblib.load("hotel_cancellation_model.pkl")
+    return joblib.load("data/hotel_cancellation_model.pkl")
 
-if not os.path.exists("hotel_bookings_cleaned.csv"):
+if not os.path.exists("data/hotel_bookings_cleaned.csv"):
     st.error("Cleaned dataset not found. Save df_cleaned as hotel_bookings_cleaned.csv.")
     st.stop()
 
-if not os.path.exists("hotel_cancellation_model.pkl"):
+if not os.path.exists("data/hotel_cancellation_model.pkl"):
     st.error("Model file not found. Run the Logistic Regression training first.")
     st.stop()
 

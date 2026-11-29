@@ -10,6 +10,8 @@ import plotly.express as px
 import joblib
 import os
 
+
+
 # ------------------------------------------------------------
 # PAGE CONFIGURATION
 # ------------------------------------------------------------
@@ -32,19 +34,19 @@ st.markdown(
 
 @st.cache_data
 def load_data():
-    return pd.read_csv("hotel_bookings_cleaned.csv")
-
+    return pd.read_csv("data/hotel_bookings_cleaned.csv")
 @st.cache_resource
 def load_model():
-    return joblib.load("hotel_cancellation_model.pkl")
+    return joblib.load("data/hotel_cancellation_model.pkl")
 
-if not os.path.exists("hotel_bookings_cleaned.csv"):
+if not os.path.exists("data/hotel_bookings_cleaned.csv"):
     st.error("Cleaned dataset not found. Save df_cleaned as hotel_bookings_cleaned.csv.")
     st.stop()
 
-if not os.path.exists("hotel_cancellation_model.pkl"):
+if not os.path.exists("data/hotel_cancellation_model.pkl"):
     st.error("Model file not found. Run the Logistic Regression training first.")
     st.stop()
+    
 
 df = load_data()
 model = load_model()
