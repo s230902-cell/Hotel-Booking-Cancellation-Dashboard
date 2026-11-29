@@ -1,0 +1,7 @@
+Variable,Chi_Square,Degrees_of_Freedom,P_Value,Decision
+hotel,447.6635858339745,1,2.325877630100099e-99,Significant Association
+market_segment,4268.57093758059,7,0.0,Significant Association
+deposit_type,2380.9964658431845,2,0.0,Significant Association
+customer_type,1411.2014789707532,3,1.0927842051492652e-305,Significant Association
+distribution_channel,2031.2229523619374,4,0.0,Significant Association
+is_repeated_guest,701.2645972208041,1,1.587484637713458e-154,Significant Association

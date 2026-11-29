@@ -28,19 +28,28 @@ This project analyzes hotel booking data to understand booking cancellation patt
 - Model evaluation.
 - Interactive dashboard for exploring booking trends and estimating cancellation probability.
 
+
+
 ## 5. Project Structure
+
 ```text
 IDS/
-├── app.py
-├── main.py
-├── requirements.txt
-├── README.md
-├── hotel_bookings.csv
-├── hotel_bookings_cleaned.csv
-├── hotel_cancellation_model.pkl
-├── visualizations/
-├── images/
-└── docs/
+|-- data/
+|   |-- hotel_bookings.csv
+|   |-- hotel_bookings_cleaned.csv
+|   |-- chi_square_results.csv
+|   |-- model_evaluation_results.csv
+|   `-- hotel_cancellation_model.pkl
+|-- src/
+|   `-- main.py
+|-- notebooks/
+|-- docs/
+|-- images/
+|-- visualizations/
+|-- app.py
+|-- requirements.txt
+|-- README.md
+`-- .gitignore
 ```
 
 ## 6. Installation and Execution
